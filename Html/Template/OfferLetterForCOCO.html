@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointment Letter</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 40px;
+      }
+      .page {
+        margin-bottom: 40px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+      .header h1 {
+        font-size: 24px;
+        margin: 10px 0;
+      }
+      .ref {
+        text-align: left;
+        margin-bottom: 40px;
+      }
+      .to-address {
+        margin-bottom: 30px;
+      }
+      .confidential {
+        font-weight: bold;
+        text-align: center;
+        margin: 25px 0;
+      }
+      .content {
+        margin-bottom: 30px;
+      }
+      .content p {
+        margin: 17px 0;
+      }
+      .content b {
+        font-weight: bold;
+      }
+      .terms-list {
+        margin-left: 20px;
+      }
+      .terms-list li {
+        margin: 15px 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 11px;
+        font-weight: 100;
+      }
+      .signature {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 70px;
+      }
+      .signature-block {
+        width: 45%;
+      }
+      .annexure-header {
+        text-align: center;
+       
+        margin-bottom: 30px;
+      }
+      .annexure-header h1 {
+        font-size: 24px;
+        margin: 0;
+      }
+      .annexure-header h2 {
+        font-size: 20px;
+        margin: 10px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid black;
+      }
+      th,
+      td {
+        padding: 8px;
+        text-align: left;
+      }
+      .note {
+        margin-top: 20px;
+        font-style: italic;
+      }
+      .footer {
+        margin-top: 50px;
+      }
+      .strong {
+        font-weight: 900;
+      }
+      .underline {
+        text-decoration: underline;
+      }
+      sup {
+        vertical-align: super;
+        font-size: smaller;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Page 1 -->
+    <div class="page">
+
+      <div style="display: flex; justify-content: right">
+        <img src="${logo}" style="width: 100px" alt="" />
+      </div>
+
+
+      <div class="header">
+        <h1>ZEELAB PHARMACY PRIVATE LIMITED</h1>
+        <p>913, D-MALL, NETAJI SUBHASH CHANDRA PLACE, PITAMPURA, DELHI - 34</p>
+        <h1>APPOINTMENT LETTER</h1>
+      </div>
+
+      <div class="ref">${ref}</div>
+
+      <div class="to-address">
+        To,<br />
+        ${user?.name}<br />
+        HQ- ${user?.currentLocation || "Ranchi"}<br />
+      </div>
+
+      <div class="confidential">
+        <b class="underline">Private and Confidential</b>
+      </div>
+
+      <div class="content">
+        <p><b>Dear ${user.name},</b></p>
+
+        <p>
+          With reference to your application and subsequent interview held by the
+          selection committee, we are pleased to offer you employment as
+          <b>"${body.designation}" at <b>Zeelab
+          Pharmacy Pvt Ltd.</b> You will be based at <b>"${body.hq}"</b> and your date of
+          joining is <b>${body?.joiningDate
+    ? new Date(body.joiningDate).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "Asia/Kolkata", // 🔑 yaha fix hai
+      })
+    : new Date().toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "Asia/Kolkata", // yaha bhi same fix
+      })}</b> Compensation details mentioned in
+          <b>Annexure-A</b>.
+        </p>
+
+        <p style="margin-top:30px;">
+          The terms and conditions incidental to the appointment are as mentioned
+          below:
+        </p>
+
+        <ol class="terms-list">
+          <li>
+            You will be initially on probation for a period of 6 months with
+            effect from date of joining, which may be extended at the sole
+            discretion of the management. There will be no presumption of
+            automatic confirmation in the absence of any written letter of
+            confirmation from the company.
+          </li>
+          <li>
+            Any employee would be entitled for leave as per the company policy
+            may be in force at any relevant time.
+          </li>
+          <li>
+            Apart from your usual duties, your activities can also be extended
+            over any other kind of duties, as deemed appropriate by the company
+            at its discretion.
+          </li>
+          <li>
+            Company has reserve the right to revise your compensation and
+            transfer your services to any other establishment of the company. In
+            such case, you will be governed by the terms and conditions of
+            service applicable to the new assignment. Your refusal for such
+            transfer will be considered as your unwillingness to serve the
+            company and in such a case, the management will be free to terminate
+            your appointment for committing breach of agreed terms and conditions
+            of employment.
+          </li>
+          <li>
+            You agree that during the term of your employment and a further
+            period of 12 (twelve) calendar months after separation from the
+            Company, for whatever reasons, you shall not either directly or
+            indirectly solicit or entice away or endeavor to solicit or to
+            entice away or assist any other Person to solicit or hire or entice
+            away from the Company, any Company employee.
+          </li>
+          <li>
+            You certify not to share your salary or any company details along
+            with not joining any direct competitor of Zeelab in Low MRP Concept
+            further period of 12 months after separation from the company as an
+            employee or contractor or solicit any employee from the company to
+            join a company.
+          </li>
+          <li>
+            Your age mentioned in the Matriculation / Passport will be deemed to
+            be the conclusive proof of your date of birth and You will
+            automatically retire from the service of the company on attaining
+            the age of 58 years.
+          </li>
+
+
+
+      <li  >
+            Your appointment will be subject to the verification of your past
+            service record and antecedents.
+          </li>
+          <li>
+            In case any information furnished by you in connection with the
+            above appointment or during the currency of your employment in the
+            company is found to be incorrect at any stage or correct information
+            is found suppressed, you are liable to be removed from the services
+            at any time without any notice.
+          </li>
+          <li>
+            This appointment is given on the basis that you under take to work
+            honestly, diligently and will achieve the minimum sales target as
+            communicated from time to time and with the understanding that you
+            will ensure reasonable growth continuously and will control the
+            field staff working under you, if any, and communicating about day
+            to day progress to the management.
+          </li>
+          <li>
+            You are required to maintain company's secrecy in regard to
+            strategies, offers, incentives schemes, etc. and shall ensure that
+            company's interests are safeguarded at all the times.
+          </li>
+          <li>
+            You will be devoting entire duty hours to the company and will not
+            utilize any time resources for any other activities.
+          </li>
+          <li>
+            You will take good care of and be responsible for the promotional
+            items and other properties of the Company provided to you from time
+            to time, and compensate to the Company in case of any loss of the
+            same. If your services are terminated due to misconduct resulting in
+            financial loss to the Company, the loss will be recovered from any
+            amount due to you or otherwise.
+          </li>
+
+
+
+
+
+
+
+
+
+
+
+
+        </ol>
+      </div>
+    </div>
+
+ 
+
+    <!-- Page 3 -->
+    <div class="page">
+      <div class="content">
+        <ol class="terms-list" start="15">
+          <li>
+            If you remain absent without prior permission or overstay the
+            sanctioned leave for more than five consecutive days, you will be
+            deemed to have deserted your employment thereby bring about
+            termination of your services with the Company automatically on your
+            own.
+          </li>
+          <li>
+            The Management has the right to get you medically examined by any
+            certified medical practitioner during the period of your service. In
+            case you are found medically unfit to continue with the job, you may
+            be terminated from employment.
+          </li>
+          <li>
+            Upon leaving employment you are required to return Company's
+            property in your possession immediately without fail. Further you
+            are required to obtain and submit NOC from the
+            Distributors/others/reporting manager with proper handover is
+            required to settle your account in full and final settlement. If the
+            claim of payable due is not received in maximum one month from the
+            date of leaving, it would not be entertained. In case you fail to
+            comply with the exit formalities, the cost of property as determined
+            by the Company will be recovered from your dues payable to you in
+            full and final settlement.
+          </li>
+        </ol>
+
+        <p style="margin-top: 50px;">
+          <b class="underline" >Discharge or Termination of Employment or Dismissal: -</b>
+        </p>
+
+        <ol>
+          <li style="margin-top:30px;">
+            During Probation, Employer may terminate employee's employment with
+            one (7) day notice period or salary in lieu thereof. After
+            confirmation of the service, the company has reserved the right to
+            terminate this employment <b>either on giving 30 days' notice or
+            payment of pro rata 30 days salary, in lieu thereof.</b>
+          </li>
+          <li style="margin-top:30px;">
+            However, during the probation period and thereafter also, the
+            employee will have to give <b>${body.noticePeriod || 30} days' notice in writing or by
+            payment of pro rata salary</b>, in lieu thereof. The company has
+            reserved the right to accept such resignation and can relieve from
+            duties with immediate effect or at any time during the notice period
+            and the employee shall not be entitled to any salary or other
+            benefit after the effective date of relieving. In that event,
+            employee shall also surrender all other benefit and company's
+            property immediately and NOCs.
+          </li>
+          <li style="margin-top:30px;">
+            <b>Termination for Misconduct:</b> This employment can be terminated
+            immediately during probation period and thereafter also in case of
+            fake reporting, Misconduct and insubordination behavior with
+            colleagues, in this connection employee will not be eligible for any
+            full and final and will have no legal binding on employer.
+          </li>
+          <li style="margin-top:30px;">
+            If you absent yourself without leave more than 5 days, you shall be
+            considered as voluntarily left the services without giving notice
+            period. In this connection you will not be entitled for any F&F. If
+            any dispute arises then jurisdictions will be resolve at Karnal
+            courts.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div>
+      
+     
+
+
+      <div   class="annexure-header">
+        <h2>ZEELAB PHARMACY</h2>
+        <h3 style="margin: 25px 0; padding: 0">"ANNEXURE- A"</h3>
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; margin-top: 20px;">
+        <!-- Header Row -->
+        <tr style="background-color: #f2f2f2; font-weight: bold; text-align: left;">
+          <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+        
+          <th style="border: 1px solid #ccc; padding: 8px;">Designation</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">HQ</th>
+         
+        </tr>
+
+        <!-- User Details -->
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">${
+            user?.name || " "
+          }</td>
+         
+          <td style="border: 1px solid #ccc; padding: 8px;">${
+            body.designation
+          }</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">${body.hq}</td>
+       
+        </tr>
+
+        <!-- Conditional Image Row -->
+        ${
+          salaryBreakdown
+            ? `
+        <tr>
+          <td colspan="4" style="text-align: center; border: 1px solid #ccc; padding: 8px;">
+            <img src="${salaryBreakdown}" style="width: 100%; height: auto; display: block;" alt="Salary Breakdown" />
+          </td>
+        </tr>`
+            : ""
+        }
+      </table>
+
+
+
+
+
+
+
+
+
+
+      
+      <div class="note">
+        <p>Note- TDS will be deducted as per rules.</p>
+      </div>
+
+      <div class="footer">
+        <div class="signature">
+          <div class="signature-block">
+            <p><b>Authorized Signatory</b></p>
+            <p><b>Zeelab Pharmacy Pvt Ltd</b></p>
+            <p><b>HR Department</b></p>
+          </div>
+          <div class="signature-block">
+            <p><b>Acknowledgment & Acceptance</b></p>
+            <p>I, ______________________ have read, understood, and accept the terms of this appointment.</p>
+            <p>Signature: _______________</p>
+            <p>Date: _______________</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
